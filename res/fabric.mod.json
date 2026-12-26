@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "trident_shield",
+  "version": "1.0.1",
+  "name": "Trident Shield",
+  "description": "Right click raises your off-hand shield while you hold a trident; sneak + right click uses the trident. Also shows your pitch next to the crosshair.",
+  "authors": ["ERDQ"],
+  "contact": { "sources": "https://github.com/ERDQ/trident-shield" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["tridentshield.TridentShield"] },
+  "mixins": ["trident_shield.mixins.json"],
+  "depends": { "fabricloader": ">=0.17.0", "minecraft": "~@MC@", "java": ">=25", "fabric-api": "*" }
+}
