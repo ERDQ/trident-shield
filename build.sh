@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 MC=${MC:-26.3}; PRISM=${PRISM:-$HOME/.local/share/PrismLauncher}; JDK=${JDK:-$PRISM/java/java-runtime-epsilon}
-OUT=build/trident-shield-1.5.0+$MC.jar
+OUT=build/trident-shield-1.5.1+$MC.jar
 TMP=$(mktemp -d); trap 'command rm -rf "$TMP"' EXIT
 unzip -qo "$(ls "$PRISM/instances/$MC"/minecraft/mods/fabric-api-*.jar | head -1)" 'META-INF/jars/*' -d "$TMP/fapi"
 CP=$PRISM/libraries/com/mojang/minecraft/$MC/minecraft-$MC-client.jar:$(find "$TMP/fapi" "$PRISM/libraries" -name "*.jar" ! -path "*/com/mojang/minecraft/*" | tr "\n" ":")

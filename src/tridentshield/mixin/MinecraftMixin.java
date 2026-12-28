@@ -38,6 +38,7 @@ abstract class MinecraftMixin {
     @Inject(method = "startUseItem", at = @At("HEAD"))
     private void tridentShield$onUse(CallbackInfo ci) {
         TridentShield.onUseKey((Minecraft) (Object) this);
+        Riptide.useStarts();
     }
 
     @Inject(method = "startAttack", at = @At("HEAD"))

@@ -28,6 +28,8 @@ The server does not need the mod. The slot return is an ordinary inventory swap 
 
 1.5.0: slot return and chained riptide were tested on a vanilla 26.3 server with 150 ms of added latency, with both the 26.2 build (through a protocol translator) and the 26.3 build. Not tested on Paper or with an anti-cheat.
 
+1.5.1: fixes placed water being scooped straight back into the bucket while a riptide trident is in the off hand. Checked with both builds on the same server.
+
 Raising the shield, charging the trident and keeping the choice while sneaking changes were checked on a 26.3 server with an earlier build. The axe cooldown has not been tested in game.
 
 ## Made with AI

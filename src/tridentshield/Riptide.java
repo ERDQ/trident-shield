@@ -3,6 +3,7 @@ package tridentshield;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -21,6 +22,8 @@ public final class Riptide {
 
     private static int keyTicks;
     private static boolean wasWet;
+    /** The latest use of the key reached a riptide trident, and it refused for being dry. */
+    private static boolean refused;
 
     private Riptide() {}
 
@@ -34,8 +37,18 @@ public final class Riptide {
         boolean wet = player.isInWaterOrRain();
         boolean justWet = wet && !wasWet;
         wasWet = wet;
-        return justWet && mc.options.keyUse.isDown() && !player.isUsingItem()
-                && (isRiptide(player, InteractionHand.MAIN_HAND) || isRiptide(player, InteractionHand.OFF_HAND));
+        // Without "refused", placing water with a bucket would count as getting wet and scoop it up again.
+        return justWet && refused && mc.options.keyUse.isDown() && !player.isUsingItem();
+    }
+
+    /** The game starts handling a press (or a repeat) of the use key. */
+    public static void useStarts() {
+        refused = false;
+    }
+
+    /** An item was used with the given result. */
+    public static void used(LocalPlayer player, InteractionHand hand, InteractionResult result) {
+        if (result instanceof InteractionResult.Fail && isRiptide(player, hand) && !player.isInWaterOrRain()) refused = true;
     }
 
     /** True while the player held the key long enough, but the charge started late: the release then waits for it. */
