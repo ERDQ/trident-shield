@@ -2,6 +2,6 @@
   "required": true,
   "package": "tridentshield.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["MinecraftMixin", "MultiPlayerGameModeMixin"],
+  "client": ["ClientPacketListenerMixin", "HumanoidModelMixin", "ItemInHandLayerMixin", "LocalPlayerMixin", "MinecraftMixin", "MultiPlayerGameModeMixin"],
   "injectors": { "defaultRequire": 1 }
 }

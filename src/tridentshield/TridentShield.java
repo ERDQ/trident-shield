@@ -23,6 +23,7 @@ public final class TridentShield implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (!mc.options.keyUse.isDown()) held = false;
+            SlotReturn.tick(mc);
         });
         HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR,
                 Identifier.fromNamespaceAndPath("trident_shield", "pitch"), TridentShield::drawPitch);

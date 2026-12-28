@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "id": "trident_shield",
-  "version": "1.0.1",
+  "version": "1.5.0",
   "name": "Trident Shield",
-  "description": "Right click raises your off-hand shield while you hold a trident; sneak + right click uses the trident. Also shows your pitch next to the crosshair.",
+  "description": "Right click raises your off-hand shield while you hold a trident; sneak + right click uses the trident. Tridents attack with the spear jab animation, throws have a new third-person animation, loyalty tridents return to the slot they were thrown from, chained riptides keep their charge, and your pitch is shown next to the crosshair.",
   "authors": ["ERDQ"],
   "contact": { "sources": "https://github.com/ERDQ/trident-shield" },
   "license": "MIT",
   "environment": "client",
   "entrypoints": { "client": ["tridentshield.TridentShield"] },
-  "mixins": ["trident_shield.mixins.json"],
+  "mixins": ["trident_shield.mixins.json", "trident_shield.jab.mixins.json"],
   "depends": { "fabricloader": ">=0.17.0", "minecraft": "~@MC@", "java": ">=25", "fabric-api": "*" }
 }

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "tridentshield.mixin.jab",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["FirstPersonHandsAndItemsRendererMixin", "LivingEntityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
